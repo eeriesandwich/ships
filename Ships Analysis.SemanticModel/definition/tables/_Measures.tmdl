@@ -268,8 +268,8 @@ table _Measures
 			RETURN
 			    COUNTROWS ( CompleteQ )
 		formatString: 0
-		displayFolder: Freight\Intervals
 		isHidden
+		displayFolder: Freight\Intervals
 		lineageTag: 238334f1-3962-4307-be8c-5083e0a7fe31
 
 	/// Standard deviation of per-year freight quarter changes. Helper.
@@ -382,7 +382,6 @@ table _Measures
 		displayFolder: MediatorTest
 		lineageTag: e4dd9289-8a28-4701-83fb-809c8e7f86db
 
-
 	/// 95% bootstrap lower bound on the mediated share.
 	measure 'MT CI Lower' =
 			
@@ -482,7 +481,6 @@ table _Measures
 		displayFolder: MediatorTest
 		lineageTag: 63493e8d-4c27-46e7-a648-b54661a94136
 
-
 	/// Sum of daily log Portfolio Return within the current quarter, gated by MinQuarterCoverage.
 	measure 'Quarter Return' =
 			
@@ -503,7 +501,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Base
 		lineageTag: d5203ce6-2373-4b75-b537-9e426c90fd8a
-
 
 	/// Average equity Residual Quarter Return across years for the current quarter.
 	measure 'Seasonal Mean' =
@@ -539,7 +536,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Seasonality
 		lineageTag: a080b371-acd4-4275-be08-35741f562df2
-
 
 	/// Average within-year deviation of equity Residual Quarter Return from the year's own four-quarter mean, over complete years in the current Specification.
 	measure 'Seasonal Deviation' =
@@ -681,11 +677,10 @@ table _Measures
 			    )
 			RETURN
 			    STDEVX.S ( Dev, [@dev] )
-		isHidden
 		formatString: 0.00%;-0.00%;0.00%
+		isHidden
 		displayFolder: Seasonality\Intervals
 		lineageTag: 4bd1c7e2-2a7a-422f-8468-ba967f85d49b
-
 
 	/// Lower bound of the 95% t-interval around Seasonal Deviation.
 	measure 'Seasonal Deviation t Lower' =
@@ -702,7 +697,6 @@ table _Measures
 		displayFolder: Seasonality\Intervals
 		lineageTag: 9936a58e-23e8-4cfc-a389-1ff1c61cbc7e
 
-
 	/// Upper bound of the 95% t-interval around Seasonal Deviation.
 	measure 'Seasonal Deviation t Upper' =
 			
@@ -718,7 +712,6 @@ table _Measures
 		displayFolder: Seasonality\Intervals
 		lineageTag: 3adb8616-fb6d-4a3e-882d-6af1d6e2987f
 
-
 	/// Minimum detectable effect for Seasonal Deviation at 80% power and 5% two-sided alpha.
 	measure 'Seasonal Deviation MDE' =
 			
@@ -732,7 +725,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Seasonality\Intervals
 		lineageTag: 0cb304f3-3f66-44fd-9b08-2a7e28169427
-
 
 	/// Running sum of within-year Seasonal Deviations from Q1 to the current quarter.
 	measure 'Seasonal Deviation Cumulative' =
@@ -757,7 +749,6 @@ table _Measures
 		displayFolder: Seasonality
 		lineageTag: f24595b4-97c7-45b1-93ce-91369f858e31
 
-
 	/// Running sum of within-year Freight Quarter Change deviations from Q1 to the current quarter.
 	measure 'Freight Quarter Change Cumulative' =
 			
@@ -780,7 +771,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Freight
 		lineageTag: 096aac8e-1595-44c9-bdd2-670a4cdcd5ed
-
 
 	/// Sum of daily log Portfolio Return within the current month.
 	measure 'Monthly Return' =
@@ -842,7 +832,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Seasonality\Monthly
 		lineageTag: 7acfdb3d-5801-4318-9afc-c0640ce0d882
-
 
 	/// Count of years with all twelve months present. Helper.
 	measure 'Monthly Years Used' =
@@ -1112,7 +1101,6 @@ table _Measures
 		displayFolder: Seasonality\Confirmatory
 		lineageTag: d9724c2a-484e-4219-8de0-5c696413f135
 
-
 	/// One-sided upper-tail p-value for the Tanker contrast (hypothesis: positive).
 	measure 'Equity Contrast Tanker p one-sided' =
 			
@@ -1183,7 +1171,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Controls\Factors
 		lineageTag: 6c294fd6-684f-42ac-a29a-4a7ca13a2a8f
-
 
 	/// Sum of daily factor log returns within the current quarter for Factor[FactorKind] = Sector, equal-weighted across tickers matching the current lineage.
 	measure 'Sector Factor Quarter Return' =
@@ -1316,7 +1303,6 @@ table _Measures
 		displayFolder: Base\Decomposition
 		lineageTag: 350088f8-2d8c-47d3-9c73-6571955a49c0
 
-
 	/// Quarter Return under ReturnBasis = Price (USD, no dividend adjustment).
 	measure 'Quarter Return (Price)' =
 			
@@ -1324,7 +1310,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Base\Decomposition
 		lineageTag: ada27eff-cc81-4a92-9a2f-7e13ce83ee97
-
 
 	/// Quarter Return under ReturnBasis = Local (dividend-adjusted, local currency, strips FX).
 	measure 'Quarter Return (Local)' =
@@ -1334,7 +1319,6 @@ table _Measures
 		displayFolder: Base\Decomposition
 		lineageTag: 044c4248-d43e-40df-8fc7-85519902b4e4
 
-
 	/// Quarter Return (Total) minus Quarter Return (Price). The dividend contribution to the quarterly return.
 	measure 'Payout Effect' =
 			
@@ -1343,7 +1327,6 @@ table _Measures
 		displayFolder: Base\Decomposition
 		lineageTag: 43f936f3-4dc0-412d-a9a4-91258b732f8f
 
-
 	/// Quarter Return (Total) minus Quarter Return (Local). The FX contribution to the USD return.
 	measure 'FX Effect' =
 			
@@ -1351,7 +1334,6 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Base\Decomposition
 		lineageTag: 8ba28900-2f3e-4091-b43a-20b875f51789
-
 
 	/// Within-year deviation for the most recent year in the panel for the current quarter.
 	measure 'Seasonal Deviation Latest Year' =
@@ -1605,7 +1587,6 @@ table _Measures
 			    DIVIDE ( Num, Den )
 		displayFolder: Lag
 		lineageTag: 4775837e-5a06-4f30-8555-6072f250f719
-
 
 	column Value
 		formatString: 0.0000
