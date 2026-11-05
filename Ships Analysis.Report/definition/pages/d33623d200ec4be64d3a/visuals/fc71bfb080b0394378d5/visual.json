@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "fc71bfb080b0394378d5",
+  "position": {
+    "x": 10,
+    "y": 795,
+    "z": 5,
+    "height": 285,
+    "width": 1885,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Weekly freight-equity correlation peaks sharply at lag zero (BDI 0.27, BCI 0.30, BDTI 0.13), with modest values at ±1 week consistent with calendar-boundary spillover rather than a true lead-lag structure, and essentially zero correlation past ±2 weeks. The pattern is consistent with same-period co-movement being the full signal, with no evidence that either series systematically predicts the other at the weekly horizon.",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c3a490d3cef9b5fb0fc9",
+  "position": {
+    "x": 10,
+    "y": 290,
+    "z": 3,
+    "height": 494,
+    "width": 902,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LagDays"
+                    }
+                  },
+                  "Property": "Lag"
+                }
+              },
+              "queryRef": "LagDays.Lag",
+              "nativeQueryRef": "Lag",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FreightSeries"
+                    }
+                  },
+                  "Property": "Series"
+                }
+              },
+              "queryRef": "FreightSeries.Series",
+              "nativeQueryRef": "Series"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Freight-Equity Correlation (Daily)"
+                }
+              },
+              "queryRef": "_Measures.Freight-Equity Correlation (Daily)",
+              "nativeQueryRef": "Freight-Equity Correlation (Daily)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Freight-Equity Correlation (Daily)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1554086250a4ef3a2f7f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LagDays"
+              }
+            },
+            "Property": "Lag"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9c284a25b76cce144fcf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Freight-Equity Correlation (Daily)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f8cdd75e59033a00c68a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FreightSeries"
+              }
+            },
+            "Property": "Series"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
