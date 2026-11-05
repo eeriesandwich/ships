@@ -1588,6 +1588,397 @@ table _Measures
 		displayFolder: Lag
 		lineageTag: 4775837e-5a06-4f30-8555-6072f250f719
 
+	measure 'DryBulk Q1 vs Rest Pooled Diff' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q1 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 1,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 1
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            RETURN Q1 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			RETURN
+			    AVERAGEX ( Valid, [@Diff] )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: adeb558a-09f8-45c0-ab1d-06639e38cbdc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_DryBulk Pooled Diff SE' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q1 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 1,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 1
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            RETURN Q1 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			VAR N = COUNTROWS ( Valid )
+			VAR SD = STDEVX.S ( Valid, [@Diff] )
+			RETURN
+			    DIVIDE ( SD, SQRT ( N ) )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: 3ebffb26-0c05-4672-a9d5-22cfe7ae3a9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DryBulk Q1 vs Rest Pooled t' =
+			
+			DIVIDE ( [DryBulk Q1 vs Rest Pooled Diff], [_DryBulk Pooled Diff SE] )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: 9b177d5f-6156-4d5e-b68c-eeda0415dc1b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_DryBulk Pooled Diff N' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q1 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 1,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 1
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            RETURN Q1 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			RETURN
+			    COUNTROWS ( Valid )
+		formatString: 0
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: f8315e39-8f48-4b9c-9aab-a6c2ca709c66
+
+	measure '_Tanker Pooled Diff SE' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q4 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 4,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 4
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            RETURN Q4 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			VAR N = COUNTROWS ( Valid )
+			VAR SD = STDEVX.S ( Valid, [@Diff] )
+			RETURN
+			    DIVIDE ( SD, SQRT ( N ) )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: 025507a0-caba-4037-ab62-48659232d0dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_Tanker Pooled Diff N' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q4 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 4,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 4
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            RETURN Q4 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			RETURN
+			    COUNTROWS ( Valid )
+		formatString: 0
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: 5e42930a-bb38-4ffe-87b5-431d8fc63f1b
+
+	measure 'DryBulk Q4 vs Rest Pooled Diff' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q4 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 4,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 4
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            RETURN Q4 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			RETURN
+			    AVERAGEX ( Valid, [@Diff] )
+		displayFolder: Seasonality\Exploratory
+		lineageTag: 64fef13f-bf03-4a05-bf26-0abad7abd699
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_DryBulk Q4 Pooled Diff SE' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Q4 =
+			                CALCULATE (
+			                    [Seasonal Deviation],
+			                    'Date'[QuarterNumber] = 4,
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            VAR Rest =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] <> 4
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "DryBulk" )
+			                )
+			            RETURN Q4 - Rest
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			VAR N = COUNTROWS ( Valid )
+			VAR SD = STDEVX.S ( Valid, [@Diff] )
+			RETURN
+			    DIVIDE ( SD, SQRT ( N ) )
+		displayFolder: Seasonality\Exploratory
+		lineageTag: b4ed285d-a141-454b-9caa-558f837b8b03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DryBulk Q4 vs Rest Pooled t' =
+			
+			DIVIDE ( [DryBulk Q4 vs Rest Pooled Diff], [_DryBulk Q4 Pooled Diff SE] )
+		displayFolder: Seasonality\Exploratory
+		lineageTag: d9f0b872-6c78-4231-9be2-f9a247c4a12f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tanker Q4Q1 vs Q2Q3 Pooled Diff' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Strong =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] IN { 4, 1 }
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            VAR Weak =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] IN { 2, 3 }
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            RETURN Strong - Weak
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			RETURN
+			    AVERAGEX ( Valid, [@Diff] )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: dbb9f786-ad0e-4a98-b5a7-b685f56774a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_Tanker Q4Q1 vs Q2Q3 Pooled Diff SE' =
+			
+			VAR Years =
+			    CALCULATETABLE (
+			        VALUES ( 'Date'[Year] ),
+			        KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" ),
+			        REMOVEFILTERS ( 'Date'[QuarterNumber] )
+			    )
+			VAR Panel =
+			    ADDCOLUMNS (
+			        Years,
+			        "@Diff",
+			            VAR Strong =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] IN { 4, 1 }
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            VAR Weak =
+			                CALCULATE (
+			                    AVERAGEX (
+			                        FILTER (
+			                            VALUES ( 'Date'[QuarterNumber] ),
+			                            'Date'[QuarterNumber] IN { 2, 3 }
+			                        ),
+			                        [Seasonal Deviation]
+			                    ),
+			                    KEEPFILTERS ( 'Lineage'[Lineage] = "Tanker" )
+			                )
+			            RETURN Strong - Weak
+			    )
+			VAR Valid = FILTER ( Panel, NOT ISBLANK ( [@Diff] ) )
+			VAR N = COUNTROWS ( Valid )
+			VAR SD = STDEVX.S ( Valid, [@Diff] )
+			RETURN
+			    DIVIDE ( SD, SQRT ( N ) )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: 26ad8bd9-9906-4617-ad16-2d902e1be1f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tanker Q4Q1 vs Q2Q3 Pooled t' =
+			
+			DIVIDE ( [Tanker Q4Q1 vs Q2Q3 Pooled Diff], [_Tanker Q4Q1 vs Q2Q3 Pooled Diff SE] )
+		displayFolder: Seasonality\Confirmatory
+		lineageTag: ae3d0b7d-77e6-4a4d-a63d-49aea750193b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Value
 		formatString: 0.0000
 		lineageTag: cef04a35-9a8e-46cb-95d6-2d92ac206273
