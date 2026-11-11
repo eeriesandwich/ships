@@ -1979,6 +1979,210 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Average log return across Factor[FactorKind]=Market tickers for the current date. Hidden helper for daily residualization.
+	measure 'Daily Market Return' =
+			
+			VAR MarketTickers = CALCULATETABLE ( VALUES ( Factor[Ticker] ), Factor[FactorKind] = "Market" )
+			VAR Days = VALUES ( 'Date'[Date] )
+			RETURN
+			    AVERAGEX (
+			        MarketTickers,
+			        VAR t = Factor[Ticker]
+			        VAR DailyRows =
+			            CALCULATETABLE (
+			                FILTER (
+			                    ADDCOLUMNS ( Days, "@r", CALCULATE ( SUM ( ControlFactors[FactorReturn] ) ) ),
+			                    NOT ISBLANK ( [@r] )
+			                ),
+			                ControlFactors[Ticker] = t
+			            )
+			        RETURN AVERAGEX ( DailyRows, LN ( 1 + [@r] ) )
+			    )
+		formatString: 0.0000%;-0.0000%;0.0000%
+		isHidden
+		displayFolder: Controls\Factors
+		lineageTag: 065cc8a1-b19b-4a53-a740-91dec66d1d7e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Average log return across Factor[FactorKind]=Sector tickers matching the current lineage, for the current date. Hidden helper for daily residualization.
+	measure 'Daily Sector Return' =
+			
+			VAR L = SELECTEDVALUE ( Lineage[Lineage] )
+			VAR SectorTickers =
+			    CALCULATETABLE (
+			        VALUES ( Factor[Ticker] ),
+			        Factor[FactorKind] = "Sector",
+			        Factor[SectorLineage] = L
+			    )
+			VAR Days = VALUES ( 'Date'[Date] )
+			RETURN
+			    AVERAGEX (
+			        SectorTickers,
+			        VAR t = Factor[Ticker]
+			        VAR DailyRows =
+			            CALCULATETABLE (
+			                FILTER (
+			                    ADDCOLUMNS ( Days, "@r", CALCULATE ( SUM ( ControlFactors[FactorReturn] ) ) ),
+			                    NOT ISBLANK ( [@r] )
+			                ),
+			                ControlFactors[Ticker] = t
+			            )
+			        RETURN AVERAGEX ( DailyRows, LN ( 1 + [@r] ) )
+			    )
+		formatString: 0.0000%;-0.0000%;0.0000%
+		isHidden
+		displayFolder: Controls\Factors
+		lineageTag: bc7ab399-4897-475f-ac68-240cae81331b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Daily Portfolio Return minus Market and Sector beta exposures, switched by Specification slicer. Feeds Deneb equity fan charts with Spec-reactive residuals. Betas resolved over the full date window via REMOVEFILTERS.
+	measure 'Residual Daily Return' =
+			
+			VAR Spec = SELECTEDVALUE ( Specification[Specification], "Raw" )
+			VAR R = [Portfolio Return]
+			VAR Rm = [Daily Market Return]
+			VAR Rs = [Daily Sector Return]
+			VAR BetaM =
+			    CALCULATE (
+			        IF ( Spec = "Market and sector adjusted", [Beta Market], [Beta Market Only] ),
+			        REMOVEFILTERS ( 'Date' )
+			    )
+			VAR BetaS = CALCULATE ( [Beta Sector], REMOVEFILTERS ( 'Date' ) )
+			RETURN
+			    SWITCH (
+			        Spec,
+			        "Market-adjusted", R - BetaM * Rm,
+			        "Market and sector adjusted", R - BetaM * Rm - BetaS * Rs,
+			        R
+			    )
+		formatString: 0.0000%;-0.0000%;0.0000%
+		displayFolder: Base
+		lineageTag: 92c922e9-f567-4351-9c94-a22ffde118fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Diff of the current contrast row (from EquityContrasts), strips Lineage filter so the pre-registered KEEPFILTERS inside each contrast resolves correctly.
+	measure 'Contrast Diff' =
+			
+			VAR C = SELECTEDVALUE ( EquityContrasts[ContrastKey] )
+			RETURN
+			    CALCULATE (
+			        SWITCH (
+			            C,
+			            "tanker_q4q1", [Tanker Q4Q1 vs Q2Q3 Pooled Diff],
+			            "drybulk_q1",  [DryBulk Q1 vs Rest Pooled Diff],
+			            "drybulk_q4",  [DryBulk Q4 vs Rest Pooled Diff]
+			        ),
+			        REMOVEFILTERS ( 'Lineage' )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Seasonality\Dotplot
+		lineageTag: 1ae2b4d2-c028-4a0e-ab9a-60c5a524f650
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// SE of the current contrast row.
+	measure 'Contrast SE' =
+			
+			VAR C = SELECTEDVALUE ( EquityContrasts[ContrastKey] )
+			RETURN
+			    CALCULATE (
+			        SWITCH (
+			            C,
+			            "tanker_q4q1", [_Tanker Q4Q1 vs Q2Q3 Pooled Diff SE],
+			            "drybulk_q1",  [_DryBulk Pooled Diff SE],
+			            "drybulk_q4",  [_DryBulk Q4 Pooled Diff SE]
+			        ),
+			        REMOVEFILTERS ( 'Lineage' )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		isHidden
+		displayFolder: Seasonality\Dotplot
+		lineageTag: 7f758322-0fcc-4a3e-b87b-dcec8c867267
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Lower bound of the 95% CI (Diff - 1.96 * SE).
+	measure 'Contrast CI Low' =
+			
+			[Contrast Diff] - 1.96 * [Contrast SE]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Seasonality\Dotplot
+		lineageTag: cfffbd6e-3b9c-4bea-a284-920d83cccd0d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Upper bound of the 95% CI (Diff + 1.96 * SE).
+	measure 'Contrast CI High' =
+			
+			[Contrast Diff] + 1.96 * [Contrast SE]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Seasonality\Dotplot
+		lineageTag: aaa44a6f-730f-4782-984d-fc04c62550a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Share of the CMB.TECH revenue proxy attributable to divisions whose freight-market seasonality was tested on the equity side (Tanker, DryBulk). Transparency headline for Phase 7.
+	measure 'Tested Revenue Share' =
+			
+			DIVIDE (
+			    SUMX ( FILTER ( SegmentWeights, SegmentWeights[AnyTested] = TRUE () ), SegmentWeights[RevenueProxy] ),
+			    SUMX ( SegmentWeights, SegmentWeights[RevenueProxy] )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Phase 7\Transparency
+		lineageTag: ffc0920d-dd69-440a-9d27-246dfd5fb329
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Complement of Tested Revenue Share. Container, OffshoreWind, Chemical and the standalone group.
+	measure 'Untested Revenue Share' =
+			
+			1 - [Tested Revenue Share]
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Phase 7\Transparency
+		lineageTag: 6a28968b-1ff6-425e-955a-1923ab007a3f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Blended quarterly seasonal deviation, Damped: tested segments contribute their lineage deviation at the segment's actual revenue weight, untested segments contribute zero. The honest conservative view. Respects the current Quarter slicer.
+	measure 'Blended Seasonal Deviation (Damped)' =
+			
+			VAR TestedSegs = FILTER ( SegmentWeights, SegmentWeights[AnyTested] = TRUE () )
+			RETURN
+			    SUMX (
+			        TestedSegs,
+			        VAR SegLin = SegmentWeights[SegmentLineage]
+			        VAR Dev    = CALCULATE ( [Seasonal Deviation], REMOVEFILTERS ( Lineage ), Lineage[Lineage] = SegLin )
+			        RETURN SegmentWeights[RevenueWeight] * COALESCE ( Dev, 0 )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Phase 7\Blended
+		lineageTag: 0f13f582-3047-4d5f-92e0-20b53630a53f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Blended quarterly seasonal deviation, Renormalized: tested segments' weights are rescaled to sum to one, equivalent to assuming untested segments share the tested average deviation. The upper bound of the uncertainty bracket. Respects the current Quarter slicer.
+	measure 'Blended Seasonal Deviation (Renormalized)' =
+			
+			VAR TestedSegs = FILTER ( SegmentWeights, SegmentWeights[AnyTested] = TRUE () )
+			VAR WeightedDev =
+			    SUMX (
+			        TestedSegs,
+			        VAR SegLin = SegmentWeights[SegmentLineage]
+			        VAR Dev    = CALCULATE ( [Seasonal Deviation], REMOVEFILTERS ( Lineage ), Lineage[Lineage] = SegLin )
+			        RETURN SegmentWeights[RevenueWeight] * COALESCE ( Dev, 0 )
+			    )
+			VAR TestedWeight = SUMX ( TestedSegs, SegmentWeights[RevenueWeight] )
+			RETURN DIVIDE ( WeightedDev, TestedWeight )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Phase 7\Blended
+		lineageTag: dd6d51f6-1262-4059-9b00-c8c118842755
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Value
 		formatString: 0.0000
 		lineageTag: cef04a35-9a8e-46cb-95d6-2d92ac206273
