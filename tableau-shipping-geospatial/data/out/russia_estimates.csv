@@ -1,0 +1,29 @@
+commodity_hs,commodity,year,comtrade_self_mt,comtrade_buyers_mt,psd_calendar_mt,baci_mt,reference,buyers_vs_reference,baci_vs_reference
+1001,wheat,2018,43.97,40.96,38.66,50.45,comtrade_self,0.932,1.148
+1001,wheat,2019,31.87,25.7,35.17,32.33,comtrade_self,0.806,1.014
+1001,wheat,2020,37.27,29.74,36.79,38.28,comtrade_self,0.798,1.027
+1001,wheat,2021,27.35,26.07,36.55,30.82,comtrade_self,0.953,1.127
+1001,wheat,2022,,22.46,41.5,21.94,psd_calendar,0.541,0.529
+1001,wheat,2023,,38.85,52.25,27.58,psd_calendar,0.744,0.528
+1001,wheat,2024,,36.49,49.25,22.9,psd_calendar,0.741,0.465
+1005,maize,2018,4.78,4.29,4.84,5.02,comtrade_self,0.896,1.049
+1005,maize,2019,3.12,2.44,3.1,3.01,comtrade_self,0.783,0.966
+1005,maize,2020,2.29,2.9,4.05,3.01,comtrade_self,1.266,1.315
+1005,maize,2021,2.94,2.87,3.99,3.04,comtrade_self,0.976,1.037
+1005,maize,2022,,2.49,4.47,2.48,psd_calendar,0.555,0.555
+1005,maize,2023,,4.06,6.08,3.47,psd_calendar,0.668,0.571
+1005,maize,2024,,2.24,5.7,2.22,psd_calendar,0.394,0.39
+2701,coal,2018,199.51,205.67,,218.28,comtrade_self,1.031,1.094
+2701,coal,2019,205.4,210.13,,226.44,comtrade_self,1.023,1.102
+2701,coal,2020,197.94,208.23,,226.51,comtrade_self,1.052,1.144
+2701,coal,2021,210.7,223.59,,221.99,comtrade_self,1.061,1.054
+2701,coal,2022,,195.06,,189.61,,,
+2701,coal,2023,,180.75,,180.66,,,
+2701,coal,2024,,176.95,,176.8,,,
+2709,crude oil,2018,260.56,266.14,,268.21,comtrade_self,1.021,1.029
+2709,crude oil,2019,269.18,262.24,,271.34,comtrade_self,0.974,1.008
+2709,crude oil,2020,239.17,230.98,,236.33,comtrade_self,0.966,0.988
+2709,crude oil,2021,231.59,223.3,,238.63,comtrade_self,0.964,1.03
+2709,crude oil,2022,,225.62,,225.62,,,
+2709,crude oil,2023,,213.58,,214.01,,,
+2709,crude oil,2024,,217.02,,216.77,,,
