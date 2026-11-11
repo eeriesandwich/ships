@@ -1,0 +1,66 @@
+/// Cash opex and all-in cash breakeven per standardised vessel class, USD per day. Opex figures from Jefferies and Clarksons Platou consensus for VLCC and from the Baltic Dry Bulk 2Q24 and Baltic Tanker 4Q24 Investor Indices for the rest; interpolation noted per row. Section 0 of Phase 7.
+table VesselClassBreakeven
+	lineageTag: 3e3b8217-b828-43ae-a3ff-300b5a10fc35
+
+	column StandardClass
+		lineageTag: 5d73b740-fc90-43fa-a3cb-8328a9534c61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardClass]
+
+		annotation SummarizationSetBy = User
+
+	column OpexUSDPerDay
+		formatString: #,0
+		lineageTag: 21665623-47ad-4a4e-96ff-b106ba7cfbf8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [OpexUSDPerDay]
+
+		annotation SummarizationSetBy = User
+
+	column CashBreakevenUSDPerDay
+		formatString: #,0
+		lineageTag: 96cca9a5-3916-44c8-a384-4f3c2fad5f74
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CashBreakevenUSDPerDay]
+
+		annotation SummarizationSetBy = User
+
+	column SourceNote
+		lineageTag: 855a236a-31b1-427f-a095-84cf53e12937
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SourceNote]
+
+		annotation SummarizationSetBy = User
+
+	partition VesselClassBreakeven = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "StandardClass",          STRING,
+				    "OpexUSDPerDay",          INTEGER,
+				    "CashBreakevenUSDPerDay", INTEGER,
+				    "SourceNote",             STRING,
+				    {
+				        { "VLCC",           8680, 35000, "Baltic Tanker 4Q24: opex $8,080 + G&A $600; 5-yr all-in $35,000." },
+				        { "Suezmax",        7500, 27200, "Jefferies/Clarksons Platou range; Baltic 5-yr all-in $27,200." },
+				        { "Aframax",        7000, 24400, "Baltic Tanker 4Q24 5-yr all-in $24,400; opex estimate." },
+				        { "Newcastlemax",   7500, 24500, "Interpolated: Capesize breakeven plus newer-tonnage premium." },
+				        { "Capesize",       7000, 22120, "Baltic Dry 2Q24 5-yr all-in $22,120; opex estimate." },
+				        { "Kamsarmax",      6000, 17500, "Interpolated between Panamax and Capesize." },
+				        { "Panamax",        5500, 15750, "Baltic Dry 2Q24 5-yr all-in $15,750." },
+				        { "Supramax",       5000, 13610, "Baltic Dry 2Q24 5-yr all-in $13,610." },
+				        { "Handysize",      4500, 13260, "Baltic Dry 2Q24 5-yr all-in $13,260." },
+				        { "ChemicalTanker", 7500, 20000, "Estimate; not in Baltic indices." },
+				        { "ProductTanker",  7500, 22000, "Estimate; aligned with LR2 midpoint." },
+				        { "Container",         0,     0, "Untested division; not modelled." },
+				        { "CTV",               0,     0, "Untested division; not modelled." },
+				        { "CSOV",              0,     0, "Untested division; not modelled." },
+				        { "ASV",               0,     0, "Untested division; not modelled." },
+				        { "Other",             0,     0, "Residual class; not modelled." }
+				    }
+				)
+

@@ -1,0 +1,67 @@
+/// Maps fleet-export Type strings to standardised class names and the freight-market segment the equity side tested. Section 0 of Phase 7.
+table VesselClassMap
+	lineageTag: 6576de5e-4680-47d8-817b-ea85e93d0739
+
+	column TypeInFleet
+		lineageTag: 9c798d7b-7355-4238-98d8-7c1dcc304cba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TypeInFleet]
+
+		annotation SummarizationSetBy = User
+
+	column StandardClass
+		lineageTag: b78ae42b-5925-4c12-9eef-ca555508bf67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardClass]
+
+		annotation SummarizationSetBy = User
+
+	column SegmentLineage
+		lineageTag: 7718d935-1b1b-46a7-b3e3-31e5ea29fa4c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SegmentLineage]
+
+		annotation SummarizationSetBy = User
+
+	column TestedByEquity
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ba1f1532-0a19-4750-9a5c-e1475f9182e2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TestedByEquity]
+
+		annotation SummarizationSetBy = User
+
+	partition VesselClassMap = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "TypeInFleet",    STRING,
+				    "StandardClass",  STRING,
+				    "SegmentLineage", STRING,
+				    "TestedByEquity", BOOLEAN,
+				    {
+				        { "VLCC",             "VLCC",           "Tanker",       TRUE  () },
+				        { "Suezmax",          "Suezmax",        "Tanker",       TRUE  () },
+				        { "Newcastlemax",     "Newcastlemax",   "DryBulk",      TRUE  () },
+				        { "Capesize",         "Capesize",       "DryBulk",      TRUE  () },
+				        { "Kamsarmax",        "Kamsarmax",      "DryBulk",      TRUE  () },
+				        { "Kamsarmax 1C",     "Kamsarmax",     "DryBulk",       TRUE  () },
+				        { "Panamax 1C",       "Panamax",        "DryBulk",      TRUE  () },
+				        { "Coaster",          "Handysize",      "DryBulk",      TRUE  () },
+				        { "Chemical tanker",  "ChemicalTanker", "Chemical",     FALSE () },
+				        { "Product tanker",   "ProductTanker",  "Chemical",     FALSE () },
+				        { "Container vessel", "Container",      "Container",    FALSE () },
+				        { "CTV",              "CTV",            "OffshoreWind", FALSE () },
+				        { "CSOV",             "CSOV",           "OffshoreWind", FALSE () },
+				        { "MP-ASV",           "ASV",            "OffshoreWind", FALSE () },
+				        { "Ferry",            "Other",          "Other",        FALSE () },
+				        { "Tugboat",          "Other",          "Other",        FALSE () },
+				        { "MHUV 2010",        "Other",          "Other",        FALSE () }
+				    }
+				)
+

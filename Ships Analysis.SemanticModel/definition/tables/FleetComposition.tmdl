@@ -1,0 +1,101 @@
+/// CMB.TECH fleet register, one row per vessel. 229 vessels across five divisions as of 2026-09-11. Section 0 of Phase 7.
+table FleetComposition
+	lineageTag: 5e69f7de-3116-4562-a10c-cf50d6abae80
+
+	column Division
+		dataType: string
+		lineageTag: 83b875fc-3c03-4ae4-a8bf-fd0c45dd965d
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column VesselName
+		dataType: string
+		lineageTag: 83a5675a-7d42-430d-aa98-edd3d197105e
+		summarizeBy: none
+		sourceColumn: VesselName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 04d921bc-5e6c-4a8f-bc8d-2fd3fdf42b9c
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag
+		dataType: string
+		lineageTag: 95ab071b-2619-42e0-a299-21650bebd551
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Built
+		dataType: int64
+		formatString: 0
+		lineageTag: 11014f51-8ddc-4498-933b-7d220d47b4e8
+		summarizeBy: none
+		sourceColumn: Built
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owned
+		dataType: string
+		lineageTag: d84e03aa-7039-4a46-bb22-bde799fd9960
+		summarizeBy: none
+		sourceColumn: Owned
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interest
+		dataType: double
+		lineageTag: b269d1d2-b037-447e-83d7-444b4614cf42
+		summarizeBy: none
+		sourceColumn: Interest
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpotTC
+		dataType: string
+		lineageTag: e0ad6530-ffad-4b0d-bf09-ae8eab003fde
+		summarizeBy: none
+		sourceColumn: SpotTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Imo
+		dataType: string
+		lineageTag: 78189395-44b9-4c22-bea0-aa5c49abe791
+		summarizeBy: none
+		sourceColumn: Imo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FleetComposition = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(
+				                 File.Contents("C:\Users\Joan Casaramona\Documents\Ships\data\fleet\cmb-tech-fleet-export-2026-09-11_084938.csv"),
+				                 [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed    = Table.TransformColumnTypes(Promoted,
+				                 {{"Division", type text}, {"Name", type text},
+				                  {"Type", type text}, {"Flag", type text},
+				                  {"Built", Int64.Type}, {"Owned", type text},
+				                  {"Interest", type number}, {"Spot TC", type text},
+				                  {"Draft (m)", type number}, {"Length (m)", type number},
+				                  {"Imo", type text}, {"Shipyard", type text}}, "en-GB"),
+				    Renamed  = Table.RenameColumns(Typed, {{"Name","VesselName"},{"Spot TC","SpotTC"}}),
+				    Trimmed  = Table.SelectColumns(Renamed, {"Division","VesselName","Type","Flag","Built","Owned","Interest","SpotTC","Imo"})
+				in
+				    Trimmed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

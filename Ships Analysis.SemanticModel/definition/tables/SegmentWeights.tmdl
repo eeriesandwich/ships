@@ -1,0 +1,116 @@
+/// Per-division fleet-economic aggregates: raw count, interest-adjusted economic count, spot share, revenue proxy and revenue weight. Revenue weight uses rate-ratio-normalised interest-adjusted vessel count, matching the Baltic and Day1Global analyst approach. Section 0 of Phase 7.
+table SegmentWeights
+	lineageTag: 24e46716-0fe4-4184-8698-14a7e7c8f6cf
+
+	column Division
+		lineageTag: 975e7453-7e7e-40aa-941c-ba33b4a4abe5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Division]
+
+		annotation SummarizationSetBy = User
+
+	column SegmentLineage
+		lineageTag: d92e416b-bf42-4ec2-b02f-05acaa816de6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SegmentLineage]
+
+		annotation SummarizationSetBy = User
+
+	column VesselCount
+		formatString: 0
+		lineageTag: 6fd7ee06-465d-4459-9a00-18ee605308ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [VesselCount]
+
+		annotation SummarizationSetBy = User
+
+	column EconomicVesselCount
+		formatString: 0.00
+		lineageTag: fba00509-0c3e-4223-8274-323950ace92d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EconomicVesselCount]
+
+		annotation SummarizationSetBy = User
+
+	column SpotShare
+		formatString: 0.0%
+		lineageTag: 813cd29e-1fcf-4f17-aad4-59818143aeee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SpotShare]
+
+		annotation SummarizationSetBy = User
+
+	column RevenueProxy
+		formatString: #,0
+		lineageTag: 54dafad6-e8f2-46ec-985d-350ced8631ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RevenueProxy]
+
+		annotation SummarizationSetBy = User
+
+	column RevenueWeight
+		formatString: 0.0%
+		lineageTag: 18e31d3d-045c-4897-8648-b6c7f5119606
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RevenueWeight]
+
+		annotation SummarizationSetBy = User
+
+	column AnyTested
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8d91d262-3659-4586-b0da-bde355489c40
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnyTested]
+
+		annotation SummarizationSetBy = User
+
+	partition SegmentWeights = calculated
+		mode: import
+		source =
+				VAR Enriched =
+				    SELECTCOLUMNS (
+				        FleetComposition,
+				        "Division",       FleetComposition[Division],
+				        "SegmentLineage", LOOKUPVALUE ( VesselClassMap[SegmentLineage], VesselClassMap[TypeInFleet], FleetComposition[Type] ),
+				        "InterestFrac",   COALESCE ( FleetComposition[Interest], 100 ) / 100,
+				        "IsSpot",         IF ( UPPER ( COALESCE ( FleetComposition[SpotTC], "" ) ) IN { "SPOT", "POOL" }, 1, 0 ),
+				        "TestedNum",      IF ( LOOKUPVALUE ( VesselClassMap[TestedByEquity], VesselClassMap[TypeInFleet], FleetComposition[Type] ), 1, 0 ),
+				        "RateXInterest",  COALESCE ( FleetComposition[Interest], 100 ) / 100
+				                          * COALESCE ( LOOKUPVALUE ( DayRateByClass[DayRateUSDPerDay], DayRateByClass[StandardClass],
+				                                        LOOKUPVALUE ( VesselClassMap[StandardClass], VesselClassMap[TypeInFleet], FleetComposition[Type] ) ), 0 ),
+				        "One",            1
+				    )
+				VAR Grouped =
+				    GROUPBY (
+				        Enriched,
+				        [Division],
+				        [SegmentLineage],
+				        "VesselCount",         SUMX ( CURRENTGROUP (), [One] ),
+				        "EconomicVesselCount", SUMX ( CURRENTGROUP (), [InterestFrac] ),
+				        "SpotSum",             SUMX ( CURRENTGROUP (), [IsSpot] ),
+				        "RevenueProxy",        SUMX ( CURRENTGROUP (), [RateXInterest] ),
+				        "TestedMax",           MAXX ( CURRENTGROUP (), [TestedNum] )
+				    )
+				VAR TotalRevenue = SUMX ( Grouped, [RevenueProxy] )
+				RETURN
+				    SELECTCOLUMNS (
+				        Grouped,
+				        "Division",            [Division],
+				        "SegmentLineage",      [SegmentLineage],
+				        "VesselCount",         [VesselCount],
+				        "EconomicVesselCount", [EconomicVesselCount],
+				        "SpotShare",           DIVIDE ( [SpotSum], [VesselCount] ),
+				        "RevenueProxy",        [RevenueProxy],
+				        "RevenueWeight",       DIVIDE ( [RevenueProxy], TotalRevenue ),
+				        "AnyTested",           [TestedMax] = 1
+				    )
+

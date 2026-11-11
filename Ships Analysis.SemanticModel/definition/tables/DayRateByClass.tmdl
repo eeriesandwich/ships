@@ -1,0 +1,56 @@
+/// Representative recent day rate per standardised class, USD per day. 2024-2025 median spot-and-TC blended from CMB.TECH filings in data/dayrates.csv where the company discloses the class; external estimates from Clarksons and Baltic indices for classes CMB.TECH does not report. Section 0 of Phase 7.
+table DayRateByClass
+	lineageTag: ed52e605-ea07-40fa-a577-b4d02d576392
+
+	column StandardClass
+		lineageTag: 4e9865f6-e456-4314-9dc2-c9fd9bc4a763
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardClass]
+
+		annotation SummarizationSetBy = User
+
+	column DayRateUSDPerDay
+		formatString: #,0
+		lineageTag: fa9e3a2c-1a4b-4e74-949e-1ab7766f38c9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayRateUSDPerDay]
+
+		annotation SummarizationSetBy = User
+
+	column SourceNote
+		lineageTag: 321a0bec-6707-4684-82d0-ebda6c21839c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SourceNote]
+
+		annotation SummarizationSetBy = User
+
+	partition DayRateByClass = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "StandardClass",    STRING,
+				    "DayRateUSDPerDay", INTEGER,
+				    "SourceNote",       STRING,
+				    {
+				        { "VLCC",           46800, "CMB.TECH filings 2024-2025 avg." },
+				        { "Suezmax",        40700, "CMB.TECH filings 2023-2024 avg." },
+				        { "Aframax",        30000, "External: Clarksons recent avg (CMBT no exposure)." },
+				        { "Newcastlemax",   24500, "CMB.TECH filings 2024 avg." },
+				        { "Capesize",       21000, "CMB.TECH filings 2024-2025 median." },
+				        { "Kamsarmax",      15500, "CMB.TECH filings 2024 avg." },
+				        { "Panamax",        14000, "CMB.TECH filings 2024 avg." },
+				        { "Supramax",       12000, "External: Baltic Supramax 2024 avg." },
+				        { "Handysize",      10500, "External: Baltic Handysize 2024 avg." },
+				        { "ChemicalTanker", 20100, "CMB.TECH filings 2024-2025 avg." },
+				        { "ProductTanker",  25000, "External: Clarksons LR2 2024 avg." },
+				        { "Container",      29400, "CMB.TECH filings 2024-2025 avg." },
+				        { "CTV",            16000, "CMB.TECH filings blended Spot+TC 2024." },
+				        { "CSOV",           18500, "CMB.TECH filings 2024 avg." },
+				        { "ASV",                0, "Not disclosed." },
+				        { "Other",              0, "Residual class." }
+				    }
+				)
+
