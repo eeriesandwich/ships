@@ -1,0 +1,133 @@
+vessel,imo,cmb_type,segment,built,age_2026,status,interest_pct
+Atrebates,1029869,VLCC,VLCC,2026,0,in service,100
+Bristol,9941879,Suezmax,Suezmax,2024,2,in service,100
+Cap Corpus Christi,9829813,Suezmax,Suezmax,2018,8,in service,100
+Cap Grace,1044522,Suezmax,Suezmax,2026,0,in service,100
+Cap Joseph,1044534,Suezmax,Suezmax,2026,0,in service,100
+Cap Pembroke,9817119,Suezmax,Suezmax,2018,8,in service,100
+Cap Port Arthur,9829801,Suezmax,Suezmax,2018,8,in service,100
+Cap Quebec,9817107,Suezmax,Suezmax,2018,8,in service,100
+Cap Theodora,9380740,Suezmax,Suezmax,2008,18,in service,100
+Cedar,9907433,Suezmax,Suezmax,2022,4,in service,100
+Donoussa,9723083,VLCC,VLCC,2016,10,in service,100
+Eburones,1037139,VLCC,VLCC,2026,0,in service,100
+Fraternity,9416733,Suezmax,Suezmax,2009,17,in service,100
+Helios,9984857,Suezmax,Suezmax,2024,2,in service,100
+Maria,9530890,Suezmax,Suezmax,2012,14,in service,100
+Menapii,1044106,VLCC,VLCC,2026,0,in service,100
+Morini,1050624,VLCC,VLCC,2027,-1,on order,100
+Orion,9984869,Suezmax,Suezmax,2024,2,in service,100
+Stella,9461776,Suezmax,Suezmax,2011,15,in service,100
+TK300K-5,,VLCC,VLCC,2027,-1,on order,100
+BC210K-45,,Newcastlemax,Capesize,2025,1,in service,100
+BC210K-53,9989510,Newcastlemax,Capesize,2025,1,in service,100
+BC210K-54,9989522,Newcastlemax,Capesize,2026,0,in service,100
+BC210K-64,,Newcastlemax,Capesize,2026,0,in service,100
+BC210K-79,,Newcastlemax,Capesize,2027,-1,on order,100
+BC210K-80,,Newcastlemax,Capesize,2027,-1,on order,100
+Golden Arion,9461336,Kamsarmax,Panamax/Kamsarmax,2011,15,in service,100
+Golden Beijing,9439412,Capesize,Capesize,2010,16,in service,100
+Golden Daisy,9590759,Kamsarmax,Panamax/Kamsarmax,2012,14,in service,100
+Golden Deb,9678484,Kamsarmax,Panamax/Kamsarmax,2014,12,in service,100
+Golden Faith,9977177,Kamsarmax,Panamax/Kamsarmax,2024,2,in service,100
+Golden Fast,9860116,Kamsarmax 1C,Panamax/Kamsarmax,2021,5,in service,100
+Golden Fellow,9854313,Kamsarmax,Panamax/Kamsarmax,2020,6,in service,100
+Golden Fortune,9852523,Kamsarmax,Panamax/Kamsarmax,2020,6,in service,100
+Golden Forward,9852535,Kamsarmax,Panamax/Kamsarmax,2020,6,in service,100
+Golden Fraiche,9438638,Panamax 1C,Panamax/Kamsarmax,2013,13,in service,100
+Golden Freeze,9849904,Kamsarmax 1C,Panamax/Kamsarmax,2021,5,in service,100
+Golden Fridge,9955595,Kamsarmax 1C,Panamax/Kamsarmax,2023,3,in service,100
+Golden Friend,9854301,Kamsarmax,Panamax/Kamsarmax,2020,6,in service,100
+Golden Frigo,9955571,Kamsarmax 1C,Panamax/Kamsarmax,2024,2,in service,100
+Golden Frio,9470375,Panamax 1C,Panamax/Kamsarmax,2013,13,in service,100
+Golden Fris,9458987,Panamax 1C,Panamax/Kamsarmax,2017,9,in service,100
+Golden Froid,9470404,Panamax 1C,Panamax/Kamsarmax,2017,9,in service,100
+Golden Frost,9849899,Kamsarmax 1C,Panamax/Kamsarmax,2020,6,in service,100
+Golden Frozen,9955583,Kamsarmax 1C,Panamax/Kamsarmax,2023,3,in service,100
+Golden Furious,9860128,Kamsarmax 1C,Panamax/Kamsarmax,2021,5,in service,100
+Golden Future,9443607,Capesize,Capesize,2010,16,in service,100
+Golden Ginger,9590761,Kamsarmax,Panamax/Kamsarmax,2012,14,in service,100
+Golden Hope,9955569,Kamsarmax,Panamax/Kamsarmax,2023,3,in service,100
+Golden Jake,9461324,Kamsarmax,Panamax/Kamsarmax,2011,15,in service,100
+Golden Kennedy,9740835,Kamsarmax,Panamax/Kamsarmax,2015,11,in service,100
+Golden Lion,9950727,Kamsarmax,Panamax/Kamsarmax,2023,3,in service,100
+Golden Myrtalia,9511416,Capesize,Capesize,2011,15,in service,100
+Golden Rose,9590747,Kamsarmax,Panamax/Kamsarmax,2012,14,in service,100
+Golden Soul,9950715,Kamsarmax,Panamax/Kamsarmax,2023,3,in service,100
+Golden Star,9950703,Kamsarmax,Panamax/Kamsarmax,2023,3,in service,100
+Golden Sue,9678472,Kamsarmax,Panamax/Kamsarmax,2013,13,in service,100
+Golden Tide,9977165,Kamsarmax,Panamax/Kamsarmax,2024,2,in service,100
+Golden Wave,9977153,Kamsarmax,Panamax/Kamsarmax,2024,2,in service,100
+Golden Zhejiang,9443619,Capesize,Capesize,2010,16,in service,100
+KSL China,9483138,Capesize,Capesize,2013,13,in service,100
+Mineral Ajisai,9701176,Capesize,Capesize,2014,12,in service,100
+Mineral Angola,9842712,Newcastlemax,Capesize,2019,7,in service,100
+Mineral Arcus,9743162,Capesize,Capesize,2018,8,in service,100
+Mineral Axel,9683245,Capesize,Capesize,2014,12,in service,100
+Mineral Belgie,9950246,Newcastlemax,Capesize,2023,3,in service,100
+Mineral Botswana,9842724,Newcastlemax,Capesize,2018,8,in service,100
+Mineral Cabo Verde,9702479,Newcastlemax,Capesize,2016,10,in service,100
+Mineral Calvus,9743174,Capesize,Capesize,2018,8,in service,100
+Mineral Cesko,1019462,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Cirrus,9717395,Capesize,Capesize,2018,8,in service,100
+Mineral Comoros,9702481,Newcastlemax,Capesize,2016,10,in service,100
+Mineral Congo,9851804,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Cumulus,9717400,Capesize,Capesize,2018,8,in service,100
+Mineral Dangjin,9722417,Capesize,Capesize,2016,10,in service,100
+Mineral Danmark,9974199,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Deutschland,9953690,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Dries,9719903,Capesize,Capesize,2014,12,in service,100
+Mineral Eden,9683257,Capesize,Capesize,2014,12,in service,100
+Mineral Eesti,9989534,Newcastlemax,Capesize,2026,0,in service,100
+Mineral Eire,9968839,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Espana,9968841,Newcastlemax,Capesize,2024,2,in service,100
+Mineral France,9950272,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Guinea,9851816,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Hellas,9974204,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Himawari,9701188,Capesize,Capesize,2014,12,in service,100
+Mineral Incus,9743198,Capesize,Capesize,2018,8,in service,100
+Mineral Italia,9953705,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Jan,9683269,Capesize,Capesize,2014,12,in service,100
+Mineral Jindeok,9696046,Capesize,Capesize,2014,12,in service,100
+Mineral Kaede,9701322,Capesize,Capesize,2015,11,in service,100
+Mineral Kevin,9683271,Capesize,Capesize,2014,12,in service,100
+Mineral Kiku,9701334,Capesize,Capesize,2015,11,in service,100
+Mineral Kwangyang,9722429,Capesize,Capesize,2016,10,in service,100
+Mineral Latvija,1029314,Newcastlemax,Capesize,2026,0,in service,100
+Mineral Lietuva,,Newcastlemax,Capesize,2026,0,in service,100
+Mineral Luxembourg,9950260,Newcastlemax,Capesize,2024,2,in service,100
+Mineral Madagascar,9847982,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Magyar,1059216,Newcastlemax,Capesize,2026,0,in service,100
+Mineral Malawi,9856490,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Marouane,9719927,Capesize,Capesize,2014,12,in service,100
+Mineral Mauritius,9847970,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Mozambique,9856488,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Nacer,9719939,Capesize,Capesize,2014,12,in service,100
+Mineral Namibia,9884629,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Nederland,9950258,Newcastlemax,Capesize,2023,3,in service,100
+Mineral Nimbus,9743150,Capesize,Capesize,2017,9,in service,100
+Mineral Osterreich,9989455,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Pohang,9721487,Capesize,Capesize,2016,10,in service,100
+Mineral Polska,9989493,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Portugal,9989443,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Romelu,9719915,Capesize,Capesize,2014,12,in service,100
+Mineral Sakura,9701346,Capesize,Capesize,2015,11,in service,100
+Mineral Sao Tome,9856933,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Seondeok,9696058,Capesize,Capesize,2015,11,in service,100
+Mineral Seychelles,9856945,Newcastlemax,Capesize,2021,5,in service,100
+Mineral Shougang International,9884631,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Slovenija,,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Slovensko,9989508,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Sumire,9701358,Capesize,Capesize,2016,10,in service,100
+Mineral Suomi,9989481,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Sverige,9989467,Newcastlemax,Capesize,2025,1,in service,100
+Mineral Tanzania,9882451,Newcastlemax,Capesize,2020,6,in service,100
+Mineral Thibaut,9719941,Capesize,Capesize,2015,11,in service,100
+Mineral Thomas,9723540,Capesize,Capesize,2015,11,in service,100
+Mineral Toby,9723502,Capesize,Capesize,2014,12,in service,100
+Mineral Vincent,9723514,Capesize,Capesize,2015,11,in service,100
+Mineral Walcott,9757591,Newcastlemax,Capesize,2017,9,in service,100
+Mineral Yeosu,9721499,Capesize,Capesize,2016,10,in service,100
+Mineral Youri,9723526,Capesize,Capesize,2017,9,in service,100
+Mineral Zambia,9882463,Newcastlemax,Capesize,2021,5,in service,100
+Mineral Zimbabwe,9882475,Newcastlemax,Capesize,2021,5,in service,100

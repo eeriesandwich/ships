@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-11-11T09:40:53Z",
+  "script": "prep/10_export_tableau.py",
+  "row_counts": {
+    "fleet_age.csv": 13,
+    "cmb_tech_vessels.csv": 132,
+    "lanes.csv": 124165,
+    "route_paths.csv": 78564,
+    "chokepoints.csv": 6,
+    "chokepoints_daily.csv": 17172,
+    "events.csv": 21,
+    "route_rates.csv": 332
+  },
+  "sea_tonnage_mapped_share": 0.9971,
+  "redsea_baseline_window": [
+    "2023-01-01",
+    "2023-10-31"
+  ],
+  "suez_baseline_daily_transits": 73.63
+}

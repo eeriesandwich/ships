@@ -1,0 +1,14 @@
+segment,family,avg_age_years,as_of,basis,source,source_url,cmb_tech_vessels_in_service,cmb_tech_avg_age_2026
+VLCC,tanker,13,2025-09-26,"live fleet, years (VesselsValue rounds to whole years)","VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,4,2.5
+Suezmax,tanker,13,2025-09-26,live fleet,"VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,14,7.6
+Aframax/LR2,tanker,13,2025-09-26,live fleet,"VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,0,
+Panamax/LR1,tanker,16,2025-09-26,live fleet,"VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,0,
+MR,tanker,14,2025-09-26,"live fleet, MR2 and MR1 combined","VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,0,
+All tankers,tanker,14,2025-09-26,live fleet,"VesselsValue Tanker Market Report sample, week 40 2025",https://www.vesselsvalue.com/wp-content/uploads/2025/09/Tanker_Market_Report_Sample.pdf,0,
+Capesize,dry bulk,9.6,2022,"100,000 dwt and over; Clarksons Research data","Bulk Shipping Analysis via Hellenic Shipping News, 16 Feb 2023",https://www.hellenicshippingnews.com/an-ageing-bulk-carrier-fleet/,80,7.0
+Panamax/Kamsarmax,dry bulk,11.3,2022,"70,000 to 99,999 dwt; Clarksons Research data","Bulk Shipping Analysis via Hellenic Shipping News, 16 Feb 2023",https://www.hellenicshippingnews.com/an-ageing-bulk-carrier-fleet/,30,7.4
+Supramax/Ultramax,dry bulk,11.2,2022,"Handymax 40,000 to 69,999 dwt; Clarksons Research data","Bulk Shipping Analysis via Hellenic Shipping News, 16 Feb 2023",https://www.hellenicshippingnews.com/an-ageing-bulk-carrier-fleet/,0,
+Handysize,dry bulk,12.8,2022,"10,000 to 39,999 dwt; Clarksons Research data","Bulk Shipping Analysis via Hellenic Shipping News, 16 Feb 2023",https://www.hellenicshippingnews.com/an-ageing-bulk-carrier-fleet/,0,
+All bulk carriers,dry bulk,11.1,2024,UNCTAD text; basis not stated in the passage,"UNCTAD Review of Maritime Transport 2024, chapter 2",https://unctad.org/system/files/official-document/rmt2024ch2_en.pdf,0,
+World fleet,all,12.6,2024,weighted by gross tonnage,"UNCTAD Review of Maritime Transport 2025, chapter 2",https://unctad.org/system/files/official-document/rmt2025ch2_en.pdf,0,
+World fleet (by count),all,22.2,2024,"by number of vessels, includes small ships","UNCTAD Review of Maritime Transport 2025, chapter 2",https://unctad.org/system/files/official-document/rmt2025ch2_en.pdf,0,
