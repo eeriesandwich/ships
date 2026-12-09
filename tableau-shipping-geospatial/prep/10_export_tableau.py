@@ -9,13 +9,22 @@ Tables
                          for the normal route and for the Red Sea and Panama diversions, and
                          the ship size assumed for the lane with that size's average age
   route_paths.csv        path points for the flow lines (route_key, scenario, point_order)
-  chokepoints.csv        the six choke points with coordinates
+  chokepoints.csv        the seven choke points with coordinates and normal importance:
+                         seaborne tonnage of the eight commodities on normal routes through
+                         each one in 2023 (normal_mt) and its share of the total (normal_share_pct)
   chokepoints_daily.csv  daily PortWatch transits, a 7-day average, change against the same
                          month of 2019 to 2022, and the Red Sea diversion share
   events.csv             the events table with choke point coordinates
   route_rates.csv        weekly Baltic Exchange route rates around the events (hand-collected)
   fleet_age.csv          average age by ship size (world) and CMB.TECH's own ships
   cmb_tech_vessels.csv   CMB.TECH vessels mapped to ship sizes, with age
+  vessel_presence.csv    Global Fishing Watch ships per 0.1 degree cell and month around each
+                         choke point, water cells only, with change against a baseline
+  gate_daily.csv         Global Fishing Watch ships under way crossing each choke point, per day
+  gate_monthly.csv       the same per month: ship-days and distinct ships, by vessel type
+
+Global Fishing Watch data: "Powered by Global Fishing Watch." (CC BY-NC 4.0), shown on the
+dashboard footer and the methodology page.
 
 Ship size per lane is an assumption, stated on the methodology page:
   crude      VLCC if the normal route is 9,000 km or longer, Suezmax from 3,500 km,
@@ -56,6 +65,7 @@ CMB_SEGMENT = {"VLCC": "VLCC", "Suezmax": "Suezmax", "Capesize": "Capesize",
                "Newcastlemax": "Capesize", "Kamsarmax": "Panamax/Kamsarmax",
                "Kamsarmax 1C": "Panamax/Kamsarmax", "Panamax 1C": "Panamax/Kamsarmax"}
 REDSEA_BASE = ("2023-01-01", "2023-10-31")
+NORMAL_YEAR = "2023"  # base routes ignore disruptions, so any year is "normal"; 2023 is the last full year before the Red Sea and Hormuz events
 
 
 def num(v):
@@ -194,6 +204,16 @@ def main():
             "lat": cp_info[pid]["lat"], "lon": cp_info[pid]["lon"],
             "status_logic": "inverted: more traffic means diversion elsewhere" if pid == "chokepoint7" else "normal"}
            for pid in CHOKEPOINTS if pid in cp_info]
+    # Normal importance, for the outer (ghost) circle: share of seaborne tonnage of the
+    # eight commodities whose normal route passes the choke point, in NORMAL_YEAR.
+    # Shares do not add up to 100%: one cargo can pass two choke points.
+    yr = [l for l in lanes if l["year"] == NORMAL_YEAR]
+    total = sum(num(l["sea_mt"]) for l in yr)
+    for c in cps:
+        mt = sum(num(l["sea_mt"]) for l in yr if str(l.get("base_via_" + c["chokepoint"])) == "1")
+        c["normal_year"] = NORMAL_YEAR
+        c["normal_mt"] = round(mt, 1)
+        c["normal_share_pct"] = round(100 * mt / total, 1) if total else ""
     counts["chokepoints.csv"] = write("chokepoints.csv", cps)
     coords = {c["chokepoint"]: (c["lat"], c["lon"]) for c in cps}
 
@@ -255,6 +275,23 @@ def main():
         ev.append(e)
     counts["events.csv"] = write("events.csv", ev)
     counts["route_rates.csv"] = write("route_rates.csv", read(MANUAL / "route_rates.csv"))
+
+    # Global Fishing Watch layers (scripts 11 and 12), if they have been run.
+    # Heat map cells outside the baseline water cells are dropped: in 2026 they
+    # are mostly land positions from GPS jamming around the Gulf.
+    gfw = OUT / "vessel_presence.csv"
+    if gfw.exists():
+        cells = [r for r in read(gfw) if r.get("water_cell") == "1"]
+        counts["vessel_presence.csv"] = write("vessel_presence.csv", cells,
+            ["chokepoint", "month", "lat", "lon", "vessels", "hours",
+             "baseline_vessels", "pct_vs_baseline"])
+    else:
+        print("vessel_presence.csv not found; run prep/11_download_gfw_presence.py")
+    for name in ("gate_daily.csv", "gate_monthly.csv"):
+        if (OUT / name).exists():
+            counts[name] = write(name, read(OUT / name))
+        else:
+            print("%s not found; run prep/12_download_gfw_gates.py" % name)
 
     mapped = sum(num(l["sea_mt"]) for l in lanes if l["mapped"])
     total = sum(num(l["sea_mt"]) for l in lanes)

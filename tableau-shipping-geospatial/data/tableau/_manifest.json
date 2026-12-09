@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:44:06Z",
+  "generated_at": "2026-12-09T17:18:01Z",
   "script": "prep/10_export_tableau.py",
   "row_counts": {
     "fleet_age.csv": 13,
@@ -9,7 +9,10 @@
     "chokepoints.csv": 7,
     "chokepoints_daily.csv": 20279,
     "events.csv": 21,
-    "route_rates.csv": 332
+    "route_rates.csv": 332,
+    "vessel_presence.csv": 162222,
+    "gate_daily.csv": 31855,
+    "gate_monthly.csv": 1176
   },
   "sea_tonnage_mapped_share": 0.9971,
   "redsea_baseline_window": [

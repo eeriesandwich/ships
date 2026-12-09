@@ -1,8 +1,8 @@
-portid,chokepoint,name,lat,lon,status_logic
-chokepoint6,hormuz,Strait of Hormuz,26.29685349,56.85984844,normal
-chokepoint4,bab_el_mandeb,Bab el-Mandeb,12.78859715,43.34954476,normal
-chokepoint1,suez,Suez Canal,30.59334599,32.43688221,normal
-chokepoint2,panama,Panama Canal,9.120512367,-79.76723825,normal
-chokepoint3,turkish_straits,Turkish Straits (Bosporus),41.16928167,29.09150126,normal
-chokepoint7,cape_of_good_hope,Cape of Good Hope,-34.92728556,20.88273666,inverted: more traffic means diversion elsewhere
-chokepoint5,malacca,Malacca Strait,1.516954817,102.6651061,normal
+portid,chokepoint,name,lat,lon,status_logic,normal_year,normal_mt,normal_share_pct
+chokepoint6,hormuz,Strait of Hormuz,26.29685349,56.85984844,normal,2023,1076.7,16.5
+chokepoint4,bab_el_mandeb,Bab el-Mandeb,12.78859715,43.34954476,normal,2023,524.0,8.0
+chokepoint1,suez,Suez Canal,30.59334599,32.43688221,normal,2023,521.4,8.0
+chokepoint2,panama,Panama Canal,9.120512367,-79.76723825,normal,2023,147.2,2.3
+chokepoint3,turkish_straits,Turkish Straits (Bosporus),41.16928167,29.09150126,normal,2023,389.3,6.0
+chokepoint7,cape_of_good_hope,Cape of Good Hope,-34.92728556,20.88273666,inverted: more traffic means diversion elsewhere,2023,923.5,14.1
+chokepoint5,malacca,Malacca Strait,1.516954817,102.6651061,normal,2023,1167.3,17.9
