@@ -279,27 +279,12 @@
       ],
       "legend": [
         {
-          "properties": {
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "labels": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -312,28 +297,12 @@
       ],
       "categoryAxis": [
         {
-          "properties": {
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "34L"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "layout": [
         {
-          "properties": {
-            "clusteredGapSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ]
     },
@@ -379,13 +348,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Heading2'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

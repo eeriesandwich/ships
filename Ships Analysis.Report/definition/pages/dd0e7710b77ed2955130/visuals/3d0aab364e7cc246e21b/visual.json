@@ -1,0 +1,489 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "3d0aab364e7cc246e21b",
+  "position": {
+    "x": 50,
+    "y": 583.33333333333337,
+    "z": 4000,
+    "height": 430,
+    "width": 1385,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EquityContrasts"
+                    }
+                  },
+                  "Property": "Label"
+                }
+              },
+              "queryRef": "EquityContrasts.Label",
+              "nativeQueryRef": "Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EquityContrasts"
+                    }
+                  },
+                  "Property": "IsPrereg"
+                }
+              },
+              "queryRef": "EquityContrasts.IsPrereg",
+              "nativeQueryRef": "IsPrereg"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Contrast Diff"
+                }
+              },
+              "queryRef": "_Measures.Contrast Diff",
+              "nativeQueryRef": "Contrast Diff"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Contrast CI Low"
+                }
+              },
+              "queryRef": "_Measures.Contrast CI Low",
+              "nativeQueryRef": "Contrast CI Low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Contrast CI High"
+                }
+              },
+              "queryRef": "_Measures.Contrast CI High",
+              "nativeQueryRef": "Contrast CI High"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"description\": \"Three equity contrasts: Diff and 95% CI, color-coded by pre-reg vs exploratory\",\n  \"data\": {\"name\": \"dataset\"},\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"left\": 20, \"right\": 20, \"top\": 30, \"bottom\": 40},\n  \"transform\": [\n    {\"calculate\": \"datum[''Contrast Diff'']\", \"as\": \"diff\"},\n    {\"calculate\": \"datum[''Contrast CI Low'']\", \"as\": \"ci_low\"},\n    {\"calculate\": \"datum[''Contrast CI High'']\", \"as\": \"ci_high\"},\n    {\"filter\": \"datum.diff != null\"}\n  ],\n  \"title\": {\n    \"text\": \"Formal test results\",\n    \"subtitle\": \"Point estimate and 95% CI. CIs crossing zero = null.\",\n    \"anchor\": \"start\",\n    \"fontSize\": 14,\n    \"fontWeight\": 600,\n    \"color\": \"#1F2937\",\n    \"subtitleFontSize\": 10,\n    \"subtitleFontStyle\": \"italic\",\n    \"subtitleColor\": \"#4A5568\"\n  },\n  \"layer\": [\n    {\n      \"mark\": {\"type\": \"rule\", \"stroke\": \"#4A5568\", \"strokeWidth\": 1, \"strokeDash\": [2, 2]},\n      \"encoding\": {\n        \"x\": {\"datum\": 0, \"type\": \"quantitative\"}\n      }\n    },\n    {\n      \"mark\": {\"type\": \"rule\", \"strokeWidth\": 3, \"opacity\": 0.5},\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"ci_low\",\n          \"type\": \"quantitative\",\n          \"axis\": {\"title\": \"Diff (pp)\", \"format\": \".0%\", \"grid\": false}\n        },\n        \"x2\": {\"field\": \"ci_high\"},\n        \"y\": {\n          \"field\": \"Label\",\n          \"type\": \"nominal\",\n          \"sort\": [\"Tanker (Q4+Q1) vs (Q2+Q3)\", \"DryBulk Q1 vs Rest\", \"DryBulk Q4 vs Rest\"],\n          \"axis\": {\"title\": null, \"labelFontSize\": 11, \"labelColor\": \"#1F2937\"}\n        },\n        \"color\": {\n          \"field\": \"IsPrereg\",\n          \"type\": \"nominal\",\n          \"scale\": {\"domain\": [true, false], \"range\": [\"#5B8BAE\", \"#F6AD55\"]},\n          \"legend\": null\n        }\n      }\n    },\n    {\n      \"mark\": {\"type\": \"point\", \"size\": 120, \"filled\": true, \"opacity\": 1, \"stroke\": \"#1F2937\", \"strokeWidth\": 0.5},\n      \"encoding\": {\n        \"x\": {\"field\": \"diff\", \"type\": \"quantitative\"},\n        \"y\": {\n          \"field\": \"Label\",\n          \"type\": \"nominal\",\n          \"sort\": [\"Tanker (Q4+Q1) vs (Q2+Q3)\", \"DryBulk Q1 vs Rest\", \"DryBulk Q4 vs Rest\"]\n        },\n        \"color\": {\n          \"field\": \"IsPrereg\",\n          \"type\": \"nominal\",\n          \"scale\": {\"domain\": [true, false], \"range\": [\"#5B8BAE\", \"#F6AD55\"]},\n          \"legend\": null\n        }\n      }\n    }\n  ],\n  \"config\": {\n    \"view\": {\"stroke\": null},\n    \"axis\": {\"domainColor\": \"#4A5568\", \"tickColor\": \"#4A5568\", \"labelColor\": \"#4A5568\", \"titleColor\": \"#4A5568\", \"labelFontSize\": 11, \"titleFontSize\": 11}\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1385D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'15'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'12'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "verticalSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "spaceBelowSubTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveDivider": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveSubtitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

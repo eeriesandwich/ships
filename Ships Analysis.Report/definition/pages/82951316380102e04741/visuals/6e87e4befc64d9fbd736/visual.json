@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "6e87e4befc64d9fbd736",
   "position": {
     "x": 1184,
     "y": 0,
-    "z": 7,
+    "z": 5000,
     "height": 242,
     "width": 736,
-    "tabOrder": 7
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -67,7 +67,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Tanker'"
+                                "Value": "'DryBulk'"
                               }
                             }
                           ]
@@ -83,23 +83,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "15b8d73986596d8ef2ab",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Lineage"
-              }
-            },
-            "Property": "Lineage"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

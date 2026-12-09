@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "3c55b4f78c20747a953d",
+  "position": {
+    "x": 100.15111130691456,
+    "y": 1040.7595215542876,
+    "z": 4000,
+    "height": 39.248408485142193,
+    "width": 1718.80961297002,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Baltic Exchange daily indices BDI and BDTI, 2005 - 2026. Deviation computed as (daily close − year mean) / year mean per calendar year. Days with fewer than 15 years of coverage omitted. Mediator regressions and bootstrap intervals from check_phase4.py in the project repository.",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "color": "#718096"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

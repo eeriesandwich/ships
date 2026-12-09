@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "17e30e3039d54006ee6a",
+  "position": {
+    "x": 1046.3333333333333,
+    "y": 736.83487291928066,
+    "z": 11000,
+    "height": 216.66666666666669,
+    "width": 805,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Every pre-registered DAX measure has a reference value produced by an independent Python script, with results written to data/checks/ as timestamped CSVs. Power BI measures and Python reference values match within rounding at four decimals. The Python scripts are version-controlled alongside the model:"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/check_phase4.py produces the full set of reference residuals, contrasts, and intervals"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/mediator_test_v2.py performs the mediator decomposition reported on the freight page"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/event_study.py runs market-model event studies on 58 bounded-horizon events with lagged, event-excluding estimation windows"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/strategy_backtest.py compares the industry-timed strategy to buy-and-hold on both lineages"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/q4_q1_meanrevert.py tests whether Q4 state predicts following-Q1 state (freight-cycle persistence)"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "scripts/conditional_rule.py tests whether a conditional Q4-sign rule improves on the unconditional Flat-Q4 strategy"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

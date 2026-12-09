@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "f6cc82373174fdc5b20e",
   "position": {
     "x": 951.96169429097608,
     "y": 292.67918968692447,
-    "z": 4,
+    "z": 1000,
     "height": 494,
     "width": 902,
-    "tabOrder": 4
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineChart",
@@ -89,51 +89,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "64e4a4d625b74e8bb3b6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LagWeeks"
-              }
-            },
-            "Property": "LagWeeks"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9dce0d50532200eb36e1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Freight-Equity Correlation (Weekly)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "38146e6b6f1dafb4abd2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FreightSeries"
-              }
-            },
-            "Property": "Series"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

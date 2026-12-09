@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "Fluent2-CY26SU08",
+      "name": "Fluent2-CY26SU10",
       "reportVersionAtImport": {
         "visual": "2.12.0",
         "report": "3.4.0",
@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Custom29278164365348847.json",
+      "name": "Ships_Seasonality26412624839676935.json",
       "reportVersionAtImport": {
         "visual": "2.12.0",
         "report": "3.4.0",
@@ -48,14 +48,17 @@
       }
     ]
   },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
       "type": "SharedResources",
       "items": [
         {
-          "name": "Fluent2-CY26SU08",
-          "path": "BaseThemes/Fluent2-CY26SU08.json",
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
           "type": "BaseTheme"
         }
       ]
@@ -65,8 +68,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Custom29278164365348847.json",
-          "path": "Custom29278164365348847.json",
+          "name": "Ships_Seasonality26412624839676935.json",
+          "path": "Ships_Seasonality26412624839676935.json",
           "type": "CustomTheme"
         }
       ]

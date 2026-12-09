@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.7.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 3,
+    "height": 216,
+    "width": 324
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Freight seasonality: the physical signal exists",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "14pt"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": " ",
+                  "textStyle": {
+                    "fontSize": "14pt"
+                  }
+                },
+                {
+                  "value": "Both tanker (BDTI) and dry bulk (BDI) freight rates show the seasonal patterns the shipping industry describes. BDI troughs during Chinese New Year; BDTI peaks in northern-hemisphere winter.",
+                  "textStyle": {
+                    "fontStyle": "italic",
+                    "fontSize": "14pt"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

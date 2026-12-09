@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "72f664bbbdb73da2503d",
+  "position": {
+    "x": 1047.3333333333335,
+    "y": 188.33333333333331,
+    "z": 6000,
+    "height": 205,
+    "width": 805,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Each daily portfolio return is gated on three conditions:"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ConstituentsTraded ≥ MinConstituents (default 2), ensuring the equal-weighted mean has enough constituents to be meaningful"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "USVenueOpen = TRUE, restricting to trading days on US exchanges"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "IsEventDay filter, controlled by the Events slicer"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "For the fan charts, an additional per-day filter requires at least 10 years of valid data at that calendar day-of-year before computing percentile bands. DryBulk’s effective sample at the daily level ranges from 10 to 21 years depending on the day, reflecting the stricter gating on individual days in early years when the DryBulk portfolio had fewer listed constituents."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c717c7ed8dbed40113ad",
+  "position": {
+    "x": 1048.3333333333335,
+    "y": 462.98049077884463,
+    "z": 9000,
+    "height": 198.33333333333334,
+    "width": 805,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "TAfter the pre-registered DryBulk Q1 contrast returned null, the natural follow-up was whether the industry’s weak window sits one quarter earlier. That window spans late Q3 to early Q1, making Q4 the adjacent test. A four-rules mechanical check (flat-Q1 / Q2 / Q3 / Q4 strategies vs buy-and-hold) confirmed Q4 is uniquely weak for DryBulk, not any flat period reducing volatility. The EMH-anticipation story (Q4 pricing in Q1 weakness, Q1 rebounding) was rejected by the Q4→Q1 correlation (r = +0.46, p = 0.036): freight-cycle persistence, not mean reversion. The reading that fits best is multi-quarter freight-cycle turns concentrating initial losses at year-end; the specific channel awaits future pre-registered testing."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Under conservative post-hoc counting (k = 1 or k = 2), Bonferroni-corrected p stays below 0.05; the finding still warrants out-of-sample replication."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

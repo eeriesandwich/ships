@@ -1,0 +1,232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c72f08676a581ba22a70",
+  "position": {
+    "x": 954.21539506068063,
+    "y": 85.166765679368581,
+    "z": 3000,
+    "height": 468.75,
+    "width": 960,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Residual Daily Return"
+                }
+              },
+              "queryRef": "_Measures.Residual Daily Return",
+              "nativeQueryRef": "Residual Daily Return"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineage"
+                    }
+                  },
+                  "Property": "Lineage"
+                }
+              },
+              "queryRef": "Lineage.Lineage",
+              "nativeQueryRef": "Lineage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"description\": \"DryBulk equity seasonality: residual percentile fan with pre-reg and exploratory annotations\",\n  \"data\": {\"name\": \"dataset\"},\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"left\": 50, \"right\": 10, \"top\": 20, \"bottom\": 40},\n  \"transform\": [\n    {\"filter\": \"datum.Lineage === ''DryBulk''\"},\n    {\"calculate\": \"datum[''Residual Daily Return'']\", \"as\": \"r\"},\n    {\"filter\": \"datum.r != null\"},\n    {\"calculate\": \"year(toDate(datum.Date))\", \"as\": \"yr\"},\n    {\"calculate\": \"floor((time(toDate(datum.Date)) - time(datetime(year(toDate(datum.Date)), 0, 1))) / 86400000) + 1\", \"as\": \"doy\"},\n    {\"window\": [{\"op\": \"sum\", \"field\": \"r\", \"as\": \"cum_r\"}], \"groupby\": [\"yr\"], \"sort\": [{\"field\": \"doy\"}]},\n    {\"calculate\": \"exp(datum.cum_r)\", \"as\": \"level\"},\n    {\"joinaggregate\": [{\"op\": \"mean\", \"field\": \"level\", \"as\": \"year_mean\"}], \"groupby\": [\"yr\"]},\n    {\"calculate\": \"(datum.level - datum.year_mean) / datum.year_mean\", \"as\": \"pct_dev\"},\n    {\"joinaggregate\": [{\"op\": \"count\", \"field\": \"pct_dev\", \"as\": \"n_obs\"}], \"groupby\": [\"doy\"]},\n    {\"filter\": \"datum.n_obs >= 10\"},\n    {\"quantile\": \"pct_dev\", \"groupby\": [\"doy\"], \"probs\": [0.1, 0.25, 0.5, 0.75, 0.9], \"as\": [\"prob\", \"value\"]},\n    {\"calculate\": \"''p'' + round(datum.prob * 100)\", \"as\": \"pname\"},\n    {\"pivot\": \"pname\", \"value\": \"value\", \"groupby\": [\"doy\"]}\n  ],\n  \"title\": {\n    \"text\": \"DryBulk portfolio\",\n    \"subtitle\": \"Residual deviation from within-year mean, after Specification adjustment. Dark band: 25-75 percentile. Light band: 10-90. Line: median.\",\n    \"anchor\": \"start\",\n    \"fontSize\": 14,\n    \"fontWeight\": 600,\n    \"color\": \"#1F2937\",\n    \"subtitleFontSize\": 10,\n    \"subtitleFontStyle\": \"italic\",\n    \"subtitleColor\": \"#4A5568\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\"values\": [{\"x1\": 1, \"x2\": 90}]},\n      \"mark\": {\"type\": \"rect\", \"fill\": \"#A0AEC0\", \"opacity\": 0.1},\n      \"encoding\": {\n        \"x\": {\"field\": \"x1\", \"type\": \"quantitative\"},\n        \"x2\": {\"field\": \"x2\"}\n      }\n    },\n    {\n      \"data\": {\"values\": [{\"x1\": 274, \"x2\": 365}]},\n      \"mark\": {\"type\": \"rect\", \"fill\": \"#F6AD55\", \"opacity\": 0.15},\n      \"encoding\": {\n        \"x\": {\"field\": \"x1\", \"type\": \"quantitative\"},\n        \"x2\": {\"field\": \"x2\"}\n      }\n    },\n    {\n      \"data\": {\"values\": [{\"x\": 45, \"y\": -0.35, \"label\": \"Pre-registered: Q1 vs Rest\"}]},\n      \"mark\": {\"type\": \"text\", \"fontSize\": 10, \"color\": \"#4A5568\", \"align\": \"center\", \"baseline\": \"bottom\", \"fontStyle\": \"italic\"},\n      \"encoding\": {\n        \"x\": {\"field\": \"x\", \"type\": \"quantitative\"},\n        \"y\": {\"field\": \"y\", \"type\": \"quantitative\"},\n        \"text\": {\"field\": \"label\"}\n      }\n    },\n    {\n      \"data\": {\"values\": [{\"x\": 316, \"y\": -0.35, \"label\": \"Exploratory: Q4 vs Rest\"}]},\n      \"mark\": {\"type\": \"text\", \"fontSize\": 10, \"color\": \"#9C4221\", \"align\": \"center\", \"baseline\": \"bottom\", \"fontStyle\": \"italic\"},\n      \"encoding\": {\n        \"x\": {\"field\": \"x\", \"type\": \"quantitative\"},\n        \"y\": {\"field\": \"y\", \"type\": \"quantitative\"},\n        \"text\": {\"field\": \"label\"}\n      }\n    },\n    {\"mark\": {\"type\": \"rule\", \"stroke\": \"#E2E8F0\", \"strokeDash\": [3, 3]}, \"encoding\": {\"x\": {\"datum\": 91}}},\n    {\"mark\": {\"type\": \"rule\", \"stroke\": \"#E2E8F0\", \"strokeDash\": [3, 3]}, \"encoding\": {\"x\": {\"datum\": 182}}},\n    {\"mark\": {\"type\": \"rule\", \"stroke\": \"#E2E8F0\", \"strokeDash\": [3, 3]}, \"encoding\": {\"x\": {\"datum\": 274}}},\n    {\n      \"mark\": {\"type\": \"area\", \"opacity\": 0.2, \"color\": \"#5B8BAE\"},\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"doy\", \"type\": \"quantitative\",\n          \"scale\": {\"domain\": [1, 365], \"nice\": false},\n          \"axis\": {\n            \"title\": null,\n            \"values\": [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335],\n            \"labelExpr\": \"[''Jan'',''Feb'',''Mar'',''Apr'',''May'',''Jun'',''Jul'',''Aug'',''Sep'',''Oct'',''Nov'',''Dec''][indexof([1,32,60,91,121,152,182,213,244,274,305,335], datum.value)]\"\n          }\n        },\n        \"y\": {\"field\": \"p10\", \"type\": \"quantitative\", \"axis\": {\"title\": \"Deviation from year mean\", \"format\": \".0%\", \"grid\": false}},\n        \"y2\": {\"field\": \"p90\"}\n      }\n    },\n    {\n      \"mark\": {\"type\": \"area\", \"opacity\": 0.4, \"color\": \"#5B8BAE\"},\n      \"encoding\": {\n        \"x\": {\"field\": \"doy\", \"type\": \"quantitative\"},\n        \"y\": {\"field\": \"p25\", \"type\": \"quantitative\"},\n        \"y2\": {\"field\": \"p75\"}\n      }\n    },\n    {\n      \"mark\": {\"type\": \"line\", \"color\": \"#1F2937\", \"strokeWidth\": 1.5},\n      \"encoding\": {\n        \"x\": {\"field\": \"doy\", \"type\": \"quantitative\"},\n        \"y\": {\"field\": \"p50\", \"type\": \"quantitative\"}\n      }\n    }\n  ],\n  \"config\": {\n    \"view\": {\"stroke\": null},\n    \"axis\": {\"domainColor\": \"#4A5568\", \"tickColor\": \"#4A5568\", \"labelColor\": \"#4A5568\", \"titleColor\": \"#4A5568\", \"labelFontSize\": 11, \"titleFontSize\": 11, \"gridColor\": \"#F7FAFC\"}\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "439D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "928D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "scrollbarOpacity": {
+              "expr": {
+                "Literal": {
+                  "Value": "32L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

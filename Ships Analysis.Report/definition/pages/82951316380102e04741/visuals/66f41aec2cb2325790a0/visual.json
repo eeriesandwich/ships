@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "66f41aec2cb2325790a0",
   "position": {
-    "x": 1082,
+    "x": 1148,
     "y": 528,
-    "z": 8,
+    "z": 6000,
     "height": 172,
     "width": 470,
-    "tabOrder": 8
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -38,13 +38,6 @@
       "data": [
         {
           "properties": {
-            "numericEnd": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
             "mode": {
               "expr": {
                 "Literal": {
@@ -57,65 +50,10 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "Date",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 4,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "d"
-                              }
-                            },
-                            "Property": "QuarterNumber"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "1D"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "870d8110a0efb12abf22",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "QuarterNumber"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

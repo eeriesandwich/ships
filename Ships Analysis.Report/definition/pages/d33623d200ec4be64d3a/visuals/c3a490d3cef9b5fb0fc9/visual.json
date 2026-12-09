@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c3a490d3cef9b5fb0fc9",
   "position": {
     "x": 10,
     "y": 290,
-    "z": 3,
+    "z": 0,
     "height": 494,
     "width": 902,
-    "tabOrder": 3
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "lineChart",
@@ -89,51 +89,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1554086250a4ef3a2f7f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LagDays"
-              }
-            },
-            "Property": "Lag"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9c284a25b76cce144fcf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Freight-Equity Correlation (Daily)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f8cdd75e59033a00c68a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FreightSeries"
-              }
-            },
-            "Property": "Series"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

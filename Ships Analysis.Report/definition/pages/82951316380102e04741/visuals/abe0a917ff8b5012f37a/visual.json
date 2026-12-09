@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 734,
-    "z": 3,
+    "z": 3000,
     "height": 232,
     "width": 312,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -52,23 +52,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2605c342f3ea6577a488",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Quarter Return"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

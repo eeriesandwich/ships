@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "8c22af893cc460d286cc",
+  "position": {
+    "x": 50,
+    "y": 188.33333333333334,
+    "z": 0,
+    "height": 205,
+    "width": 805,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Equity",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": Daily closing prices for the current constituent list of each lineage portfolio (Tanker and DryBulk), pulled via Yahoo Finance. Adjusted for splits and dividends. Converted to USD using daily EURUSD and NOKUSD rates where listings are not in USD. Filtered by a SeriesWindows lookup table (Ticker, ValidFrom, ValidTo) so each ticker contributes returns only during its membership window. Tanker series runs 2005-01-04 through 2026-09-21; DryBulk 2005-03-24 through 2026-09-25."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Freight",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": Baltic Exchange daily indices BDI (dry bulk) and BDTI (crude tanker), 2005 through 2026. Published daily except for the Christmas and New Year reporting pause, which is why fan charts are trimmed to days with at least 15 years of coverage."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Control factors",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": ACWI (global developed equity market), Brent crude (BZ=F, with WTI as a robustness rerun) for the tanker sector, iron ore miners VALE + RIO (equally weighted) and MCHI (China exposure) for dry bulk."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Events",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": A hand-curated list of bounded-horizon directional events, lineage-tagged. The Events slicer on the equity page toggles between including these days in the returns (default) and excluding them to test robustness."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

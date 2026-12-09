@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d3ba4c5ca265c58c07d3",
   "position": {
     "x": 10,
     "y": 492,
-    "z": 1,
+    "z": 1000,
     "height": 242,
     "width": 656,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -98,23 +98,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1b68ddc545ff14dd01c8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Specification"
-              }
-            },
-            "Property": "Specification"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

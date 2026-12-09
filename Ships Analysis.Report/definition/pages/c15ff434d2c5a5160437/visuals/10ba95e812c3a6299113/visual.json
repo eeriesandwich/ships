@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "10ba95e812c3a6299113",
+  "position": {
+    "x": 453.33333333333337,
+    "y": 125,
+    "z": 2000,
+    "height": 196.66666666666669,
+    "width": 1013.3333333333334,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Freight seasonality holds as described. Equity-side, only one of three contrasts lands, and it identifies a different quarter than the industry predicts.",
+                    "textStyle": {
+                      "fontSize": "28pt",
+                      "color": "#9c4221"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

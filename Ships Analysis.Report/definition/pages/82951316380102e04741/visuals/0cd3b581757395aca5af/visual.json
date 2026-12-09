@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "0cd3b581757395aca5af",
   "position": {
     "x": 926.19791105846878,
     "y": 613.05480779584366,
-    "z": 6,
+    "z": 4000,
     "height": 232,
     "width": 666,
-    "tabOrder": 6
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -80,51 +80,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3576761ae033f46ac3e1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Seasonal Deviation"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6249a94a89058c76ba7c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Years Used"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a42aabb4c4e5dfc068ff",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Equity Contrast Tanker Point"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

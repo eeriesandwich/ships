@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "da1575101a2b52e903cb",
+  "position": {
+    "x": 50,
+    "y": 345,
+    "z": 3000,
+    "height": 381.66666666666669,
+    "width": 1245,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The shipping industry describes clear seasonal patterns: tankers strong in Q4-Q1 (northern-hemisphere winter heating demand), dry bulk weak in Q1 (Chinese New Year, Brazilian rainfall, Australian cyclones). This project tests whether that calendar pattern reaches the share price, using pooled lineage portfolios, three nested specifications (raw, market-adjusted, market and sector adjusted), and pre-registered directional contrasts committed to git before any equity return was examined.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Freight-side seasonality is present in the physical indices (BDI, BDTI) and does not run through commodity-sector proxies (iron ore, China exposure, Brent). On the equity side, two pre-registered contrasts fail to reject the null, including the headline tanker Q4-Q1 claim. One exploratory contrast, discovered after the pre-registered tests, survives market and sector controls at p ≈ 0.02: DryBulk Q4 weakness, consistent with sector-specific year-end selling that bucks the broader equity market’s Q4 rally.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

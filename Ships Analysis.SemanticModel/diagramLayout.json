@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 5151.1086143708753,
+        "x": 3694.5079724429484,
         "y": 0
       },
       "nodes": [
@@ -326,6 +326,84 @@
           "nodeIndex": "LagWeeks",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5376.5330938760872,
+            "y": 738.43127277222436
+          },
+          "nodeIndex": "EquityContrasts",
+          "nodeLineageTag": "2f24a30b-68b0-4e8b-848d-99e45bcae872",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5376.5330938760872,
+            "y": 750.43127277222436
+          },
+          "nodeIndex": "DayRateByClass",
+          "nodeLineageTag": "ed52e605-ea07-40fa-a577-b4d02d576392",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5660.5330938760872,
+            "y": 678.43127277222436
+          },
+          "nodeIndex": "FleetComposition",
+          "nodeLineageTag": "5e69f7de-3116-4562-a10c-cf50d6abae80",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5944.5330938760872,
+            "y": 676.43127277222436
+          },
+          "nodeIndex": "SegmentWeights",
+          "nodeLineageTag": "24e46716-0fe4-4184-8698-14a7e7c8f6cf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6228.5330938760872,
+            "y": 738.43127277222436
+          },
+          "nodeIndex": "VesselClassBreakeven",
+          "nodeLineageTag": "3e3b8217-b828-43ae-a3ff-300b5a10fc35",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6512.5330938760872,
+            "y": 738.43127277222436
+          },
+          "nodeIndex": "VesselClassMap",
+          "nodeLineageTag": "6576de5e-4680-47d8-817b-ea85e93d0739",
+          "size": {
+            "height": 176,
             "width": 234
           },
           "zIndex": 0

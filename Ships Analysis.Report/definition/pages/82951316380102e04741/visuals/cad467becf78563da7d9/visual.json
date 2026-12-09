@@ -4,10 +4,10 @@
   "position": {
     "x": 338,
     "y": 734,
-    "z": 2,
+    "z": 2000,
     "height": 232,
     "width": 328,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -52,23 +52,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6688da490095b5ce3563",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Residual Quarter Return"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

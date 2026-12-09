@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b43c9360a693cae08584",
+  "position": {
+    "x": 50,
+    "y": 736.33307685913485,
+    "z": 5000,
+    "height": 216.66666666666669,
+    "width": 805,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The Specification slicer switches between three nested residualization choices for equity returns, applied at the daily level and cumulated within the year for the fan charts:"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Raw",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": daily Portfolio Return, no adjustment"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Market-adjusted",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": Portfolio Return minus beta_market × ACWI return"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Market and sector adjusted",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": ": additionally minus beta_sector × sector factor return"
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The betas are estimated once per lineage via LINESTX on quarterly portfolio returns against the corresponding factor quarterly returns, with quarter dummies to absorb any seasonal mean the factors themselves carry. Static over the window."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Because each specification is a strictly tighter control than the last, a finding that weakens as you move Raw → Market and sector adjusted is most likely a sector-exposure artifact; a finding that persists or strengthens is sector-specific."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "cd294259bd05cd63317e",
+  "position": {
+    "x": 100.40127099409895,
+    "y": 1026.3241034952339,
+    "z": 2000,
+    "height": 53.919201089423517,
+    "width": 1770.0372219700409,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Equity data: daily total-return log returns for the current Tanker and DryBulk portfolio constituents (USD, dividend-adjusted), 2005 - 2026. Market factor: ACWI. Sector factors: iron-ore miners (VALE + RIO) for DryBulk, Brent crude for Tanker. Betas estimated via LINESTX on quarterly returns with quarter dummies and applied at the daily level. Residuals, pre-registered contrasts and 95% confidence intervals computed in the Power BI model; Python cross-checks in check_phase4.py in the project repository. Days with fewer than 10 years of constituent-gated coverage are omitted from the fan charts.",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "color": "#718096"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

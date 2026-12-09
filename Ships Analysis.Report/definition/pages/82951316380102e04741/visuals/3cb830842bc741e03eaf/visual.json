@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3cb830842bc741e03eaf",
   "position": {
     "x": 926,
     "y": 846,
-    "z": 9,
+    "z": 7000,
     "height": 232,
     "width": 666,
-    "tabOrder": 9
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -98,51 +98,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3046253bc177fb53bf24",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Seasonal Deviation Latest Year"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "34718d946b454d44cc6e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Seasonal Deviation YoY"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0daf5aa28f6472405ab4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Latest Year Used"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
