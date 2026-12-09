@@ -5,3 +5,4 @@ chokepoint1,suez,Suez Canal,30.59334599,32.43688221,normal
 chokepoint2,panama,Panama Canal,9.120512367,-79.76723825,normal
 chokepoint3,turkish_straits,Turkish Straits (Bosporus),41.16928167,29.09150126,normal
 chokepoint7,cape_of_good_hope,Cape of Good Hope,-34.92728556,20.88273666,inverted: more traffic means diversion elsewhere
+chokepoint5,malacca,Malacca Strait,1.516954817,102.6651061,normal

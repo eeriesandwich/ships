@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-11T09:40:53Z",
+  "generated_at": "2026-12-09T10:44:06Z",
   "script": "prep/10_export_tableau.py",
   "row_counts": {
     "fleet_age.csv": 13,
     "cmb_tech_vessels.csv": 132,
     "lanes.csv": 124165,
     "route_paths.csv": 78564,
-    "chokepoints.csv": 6,
-    "chokepoints_daily.csv": 17172,
+    "chokepoints.csv": 7,
+    "chokepoints_daily.csv": 20279,
     "events.csv": 21,
     "route_rates.csv": 332
   },

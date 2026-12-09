@@ -35,6 +35,7 @@ WANTED = {
     "cape of good hope": "Cape of Good Hope",
     "panama": "Panama Canal",
     "bosp": "Turkish Straits (Bosporus)",
+    "malacca": "Malacca Strait",
 }
 
 

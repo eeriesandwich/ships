@@ -63,6 +63,7 @@ CHOKEPOINTS = {
     "panama": "panama",
     "bosporus": "turkish_straits",
     "south_africa": "cape_of_good_hope",
+    "malacca": "malacca",
 }
 BASE_RESTRICT = ["northwest"]
 SCENARIOS = {

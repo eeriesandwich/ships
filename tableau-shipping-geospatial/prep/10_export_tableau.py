@@ -49,6 +49,7 @@ CHOKEPOINTS = {
     "chokepoint2": ("panama", "Panama Canal"),
     "chokepoint3": ("turkish_straits", "Turkish Straits (Bosporus)"),
     "chokepoint7": ("cape_of_good_hope", "Cape of Good Hope"),
+    "chokepoint5": ("malacca", "Malacca Strait"),
 }
 CP_COLS = [c for c, _ in CHOKEPOINTS.values()]
 CMB_SEGMENT = {"VLCC": "VLCC", "Suezmax": "Suezmax", "Capesize": "Capesize",
@@ -248,7 +249,7 @@ def main():
     for e in read(MANUAL / "events.csv"):
         key = {"Strait of Hormuz": "hormuz", "Bab el-Mandeb": "bab_el_mandeb", "Suez Canal": "suez",
                "Panama Canal": "panama", "Turkish Straits (Bosporus)": "turkish_straits",
-               "Cape of Good Hope": "cape_of_good_hope"}.get(e["chokepoint"], "")
+               "Cape of Good Hope": "cape_of_good_hope", "Malacca Strait": "malacca"}.get(e["chokepoint"], "")
         e["chokepoint_key"] = key
         e["lat"], e["lon"] = coords.get(key, ("", ""))
         ev.append(e)
