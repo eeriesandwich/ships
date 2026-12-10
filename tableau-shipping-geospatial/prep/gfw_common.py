@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "gfw"
 OUT = ROOT / "data" / "out"
 
-FIRST_MONTH, LAST_MONTH = "2023-06", "2026-11"
+FIRST_MONTH, LAST_MONTH = "2019-01", "2026-11"
 
 # Lens boxes for the heat maps: (lon_min, lat_min, lon_max, lat_max)
 REGIONS = {
@@ -54,19 +54,10 @@ GATES = {
     "cape_of_good_hope": (19.85, -37.00, 20.15, -34.85), # line south from Cape Agulhas
 }
 
-# Baseline months per choke point for the per-cell change. Each window is a
-# calm period inside the download range: before the Red Sea attacks for the
-# Red Sea group, after the 2023-24 drought limits for Panama, before the
-# February 2026 war for Hormuz.
-BASELINE = {
-    "hormuz":            ("2025-02", "2026-01"),
-    "bab_el_mandeb":     ("2023-06", "2023-10"),
-    "suez":              ("2023-06", "2023-10"),
-    "cape_of_good_hope": ("2023-06", "2023-10"),
-    "panama":            ("2025-01", "2025-12"),
-    "turkish_straits":   ("2025-01", "2025-12"),
-    "malacca":           ("2025-01", "2025-12"),
-}
+# Seasonal baseline for the per-cell change: each cell's month is compared with
+# the same calendar month averaged over 2019 to 2022, the window PortWatch's
+# baseline uses, so lenses and circles share one definition of normal.
+BASELINE_YEARS = ("2019", "2022")
 
 MOVING = "speed in ('2-4','4-6','6-10','10-15','15-25','>25')"
 

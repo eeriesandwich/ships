@@ -41,8 +41,11 @@ TYPE_GROUP = {
 }
 
 
+GATE_FIRST = "2023-06"  # gate counts keep their original range; the heat maps go back to 2019
+
+
 def quarters():
-    ms = months()
+    ms = months(GATE_FIRST)
     return [ms[i] for i in range(0, len(ms), 3)]
 
 
